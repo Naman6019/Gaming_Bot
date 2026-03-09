@@ -1,0 +1,21 @@
+node_modules/
+.env
+*.log
+.DS_Store
+.vscode/
+*.swp
+*.swo
+*~
+.cache/
+dist/
+build/
+coverage/
+#Local data and dataset
+data/
+# Temporary output and logs
+out*.txt
+pathos.html
+*.log
+# Ad-hoc test files (Optional, assuming you don't want to track these)
+test-*.js
+test-*.json

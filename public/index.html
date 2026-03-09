@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warframe Wiki AI Assistant</title>
+    <meta name="description"
+        content="AI-powered wiki assistant for Warframe. Get instant answers, guides, and tutorials from the Warframe wiki.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">🎮 Warframe Wiki AI</h1>
+                <p class="subtitle">Your intelligent guide to Warframe</p>
+            </div>
+        </header>
+
+        <!-- Game Selector - Hidden since only Warframe -->
+        <div class="game-selector" style="display: none;">
+            <button class="game-btn active" data-game="warframe">
+                <span class="game-icon">⚔️</span>
+                <span class="game-name">Warframe</span>
+            </button>
+        </div>
+
+        <!-- Chat Container -->
+        <div class="chat-container">
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome message -->
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <p>Welcome! I'm your AI Warframe assistant. Ask me anything about the game!</p>
+                            <p class="hint">Try asking: "What is Excalibur?" or "How do I get Rhino?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-container">
+                <form class="chat-input-form" id="chatForm">
+                    <input type="text" class="chat-input" id="messageInput"
+                        placeholder="Ask about game mechanics, characters, quests..." autocomplete="off" required>
+                    <button type="submit" class="send-btn" id="sendBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Status indicator -->
+        <div class="status-bar" id="statusBar">
+            <span class="status-dot"></span>
+            <span class="status-text">Ready</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
