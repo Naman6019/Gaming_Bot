@@ -110,7 +110,7 @@ class GameVersionTracker {
 
             // Extract version from the first heading
             // Format: "pc Update 41.1: Vauban Heirloom"
-            const versionMatch = response.data.match(/<h3[^>]*>pc\s+Update\s+(\d+(?:\.\d+)?):?\s*([^<]+)<\/h3>/i);
+            const versionMatch = response.data.match(/<h3[^>]*>[\s\S]*?<span[^>]*>\s*pc\s*<\/span>[\s\S]*?Update\s+(\d+(?:\.\d+(?:\.\d+)?)?):?\s*([^\n<]+)/i);
 
             if (versionMatch) {
                 const versionNumber = versionMatch[1];

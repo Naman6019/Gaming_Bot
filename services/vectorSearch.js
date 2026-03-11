@@ -112,13 +112,31 @@ class VectorSearch {
 
         const queryVec = await this.generateEmbedding(query);
 
-        const scored = this.index.map(entry => ({
-            title: entry.title,
-            url: entry.url,
-            text: entry.text,
-            categories: entry.categories,
-            score: cosineSimilarity(queryVec, entry.vector)
-        }));
+        const scored = this.index.map(entry => {
+            let score = cosineSimilarity(queryVec, entry.vector);
+
+            // Boost scores based on text matching to prioritize exact or close title matches
+            const lowerTitle = entry.title.toLowerCase();
+            const lowerQuery = query.toLowerCase();
+
+            if (lowerTitle === lowerQuery) {
+                score += 0.5; // Significant boost for exact match
+            } else if (lowerTitle === lowerQuery + ' (warframe)') {
+                score += 0.4; // Boost for disambiguated warframe names
+            } else if (lowerTitle.startsWith(lowerQuery + ' ')) {
+                score += 0.2; // Minor boost for prefix match
+            } else if (lowerTitle.includes(lowerQuery)) {
+                score += 0.1; // Slight boost for substring match
+            }
+
+            return {
+                title: entry.title,
+                url: entry.url,
+                text: entry.text,
+                categories: entry.categories,
+                score
+            };
+        });
 
         scored.sort((a, b) => b.score - a.score);
         return scored.slice(0, limit);
